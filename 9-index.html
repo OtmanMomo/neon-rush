@@ -1,0 +1,128 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Neon Rush"><link rel="manifest" href="12-manifest.json"><link rel="apple-touch-icon" href="11-icon.png">
+<title>Neon Rush</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&display=swap">
+<style>:root{--bg:#000;--ac:#d1142f;--ac2:#7d0a17;--act:#ff6a7b;--tx:#f5f2ed;--mut:#a69f95;--line:rgba(255,255,255,.13);--ok:#2fe383;
+--glass:linear-gradient(165deg,rgba(255,255,255,.1),rgba(255,255,255,.02) 45%,rgba(255,255,255,.05)),rgba(10,10,13,.62);
+--cardsh:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.6),0 24px 50px rgba(0,0,0,.6);
+--btn:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0) 46%),linear-gradient(180deg,#d4172f,#7d0a17);
+--btnsh:0 14px 30px -6px rgba(209,20,47,.6),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 6px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.16)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--tx);font-family:"Cairo","Noto Sans Arabic",Tahoma,system-ui,sans-serif;touch-action:none;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hide{display:none!important}
+.ltr{direction:ltr;unicode-bidi:embed;display:inline-block}
+.screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(20px,env(safe-area-inset-bottom));background:radial-gradient(520px 520px at -6% -6%,rgba(139,13,26,.5),transparent 62%),radial-gradient(480px 420px at 108% 90%,rgba(139,13,26,.35),transparent 65%),rgba(0,0,0,.52);animation:fade .35s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.card{width:100%;max-width:400px;background:var(--glass);border:1px solid var(--line);border-radius:28px;box-shadow:var(--cardsh);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);padding:26px 20px 20px;text-align:center;animation:rise .45s cubic-bezier(.2,.9,.3,1.1);max-height:100%;overflow:auto}
+.logo{font-weight:800;font-size:clamp(40px,12vw,56px);line-height:1;margin:0;letter-spacing:.04em;font-style:italic;font-family:"Cairo",system-ui,sans-serif}
+.logo b{display:block;background:linear-gradient(180deg,#ff8a99,#d1142f 70%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(209,20,47,.55))}
+.logo span{display:block;font-size:.62em;color:#fff;opacity:.92}
+.sub{color:var(--mut);font-size:14px;margin:10px 0 18px}
+h2{margin:0 0 6px;font-size:26px;font-weight:800}
+.stats{display:flex;gap:10px;margin:0 0 16px}
+.stat{flex:1;background:rgba(0,0,0,.35);border-radius:18px;padding:10px 6px;box-shadow:inset 0 3px 8px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08)}
+.stat small{display:block;color:var(--mut);font-size:12px;font-weight:600}
+.stat b{font-size:24px;font-weight:800}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:999px;padding:14px 18px;font:700 17px "Cairo",system-ui,sans-serif;color:#fff;cursor:pointer;margin:0 0 10px;background:var(--btn);box-shadow:var(--btnsh);transition:transform .1s,filter .15s}
+.btn:active{transform:scale(.97);filter:brightness(1.1)}
+.btn.ghost{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px var(--line),0 8px 18px rgba(0,0,0,.4);font-weight:600}
+.btn small{font-weight:500;opacity:.8;font-size:12px}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:10px}.row .btn{margin-bottom:10px}
+.icons{display:flex;justify-content:center;gap:10px;margin-top:2px}
+.ib{width:46px;height:46px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center;padding:0}
+.ib:active{transform:scale(.93)}
+.code{font:800 40px "Cairo",monospace;letter-spacing:.22em;direction:ltr;margin:6px 0 4px;color:#fff;text-shadow:0 0 18px rgba(209,20,47,.8)}
+.inp{width:100%;background:rgba(0,0,0,.5);border:0;border-radius:999px;box-shadow:inset 0 3px 8px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.1);color:#fff;text-align:center;font:800 28px "Cairo",monospace;letter-spacing:.2em;padding:10px;margin:8px 0 14px;outline:0;direction:ltr;text-transform:uppercase;user-select:text;-webkit-user-select:text}
+.inp:focus{box-shadow:inset 0 3px 8px rgba(0,0,0,.7),inset 0 0 0 1.5px var(--ac),0 10px 26px -8px rgba(209,20,47,.65)}
+.msg{min-height:22px;color:var(--act);font-size:14px;margin:4px 0 10px}
+.msg.ok{color:var(--ok)}
+.how{text-align:right;color:#e8e2da;font-size:15px;line-height:1.8;margin:6px 0 16px}
+.how li{margin-bottom:6px}.how b{color:var(--act)}
+.k{display:inline-block;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:0 8px;margin:0 2px;background:rgba(255,255,255,.07);font-size:13px}
+#hud{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none;direction:ltr}
+.pill{min-width:84px;padding:7px 14px;border-radius:20px;background:var(--glass);border:1px solid var(--line);box-shadow:var(--cardsh);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);text-align:center}
+.pill small{display:block;font-size:11px;letter-spacing:.16em;color:var(--mut);font-weight:700}
+.pill b{font-size:24px;font-weight:800;line-height:1.1}
+#pause{pointer-events:auto;width:46px;height:46px;border-radius:50%;padding:0;font-size:18px}
+#opp{position:fixed;top:calc(max(12px,env(safe-area-inset-top)) + 70px);left:50%;transform:translateX(-50%);min-width:210px;padding:8px 16px;border-radius:999px;background:var(--glass);border:1px solid var(--line);box-shadow:var(--cardsh);display:flex;justify-content:space-between;gap:14px;align-items:center;font-weight:700;font-size:15px;pointer-events:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#opp i{font-style:normal;color:var(--act)}#opp.dead i{color:var(--mut)}
+#count{position:fixed;inset:0;display:grid;place-items:center;font:800 min(40vw,200px) "Cairo",sans-serif;font-style:italic;color:#fff;text-shadow:0 0 40px rgba(209,20,47,.9);pointer-events:none}
+#count.pop{animation:pop .9s ease-out}
+@keyframes pop{from{transform:scale(1.8);opacity:0}30%{opacity:1}to{transform:scale(.9);opacity:.2}}
+.res{font-size:46px;font-weight:800;margin:4px 0}
+.res.win{color:var(--ok);text-shadow:0 0 24px rgba(47,227,131,.6)}.res.lose{color:var(--act)}
+.vs{display:flex;gap:10px;margin:10px 0 16px}
+.vs .stat b{font-size:28px}.vs .me{box-shadow:inset 0 0 0 1.5px var(--ac),0 0 18px -4px rgba(209,20,47,.7)}
+.nb{color:#ffd23f;font-weight:800;margin-bottom:6px}
+</style></head><body>
+<canvas id="c"></canvas>
+
+<div id="hud" class="hide">
+ <div class="pill"><small>SCORE</small><b id="score">0</b></div>
+ <button id="pause" class="ib" aria-label="إيقاف">❚❚</button>
+ <div class="pill"><small>ORBS</small><b id="orbs">0</b></div>
+</div>
+<div id="opp" class="hide"><span id="oppn">الصديق</span><i id="opps">0</i></div>
+<div id="count" class="hide"></div>
+
+<div id="menu" class="screen"><div class="card">
+ <h1 class="logo"><b>NEON</b><span>RUSH</span></h1>
+ <p class="sub">اركض في الطريق، اجمع الكرات، وتفادى الحواجز</p>
+ <div class="stats"><div class="stat"><small>أفضل نتيجة</small><b id="best">0</b></div><div class="stat"><small>الانتصارات</small><b id="wins">0</b></div></div>
+ <button class="btn" id="solo">▶ لعب فردي</button>
+ <button class="btn" id="online">⚔ تحدّى صديق <small>(أونلاين)</small></button>
+ <button class="btn ghost" id="local"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg> نفس الهاتف <small>(بالدور)</small></button>
+ <div class="icons"><button class="ib" id="howbtn" aria-label="طريقة اللعب">?</button><button class="ib" id="mute" aria-label="الصوت">🔊</button></div>
+</div></div>
+
+<div id="how" class="screen hide"><div class="card">
+ <h2>طريقة اللعب</h2>
+ <ul class="how">
+  <li>على الهاتف: <b>اسحب</b> يمينا أو يسارا لتغيير المسار، واسحب للأعلى (أو المس الوسط) للقفز.</li>
+  <li>الكيبورد: <span class="k">←</span><span class="k">→</span> للمسارات و<span class="k">↑</span> أو <span class="k">Space</span> للقفز.</li>
+  <li>الكرات الزرقاء تعطيك نقاطا. <b>الوردي</b> تفاداه، و<b>البرتقالي</b> اقفز فوقه.</li>
+  <li>التحدي: نفس الطريق للاعبين، ومن يحصل على نقاط أكثر يفوز.</li>
+ </ul>
+ <button class="btn" id="howok">فهمت</button>
+</div></div>
+
+<div id="lobby" class="screen hide"><div class="card">
+ <h2>تحدّى صديق</h2>
+ <p class="sub">أنشئ غرفة وابعث الرمز لصديقك، أو ادخل برمز صديقك</p>
+ <button class="btn" id="create">إنشاء غرفة</button>
+ <input class="inp" id="codein" maxlength="5" placeholder="الرمز" autocomplete="off" autocapitalize="characters" inputmode="text">
+ <button class="btn ghost" id="join">دخول الغرفة</button>
+ <div class="msg" id="lmsg"></div>
+ <button class="btn ghost" id="lback">رجوع</button>
+</div></div>
+
+<div id="wait" class="screen hide"><div class="card">
+ <h2>الغرفة جاهزة</h2>
+ <p class="sub">رمز الغرفة</p>
+ <div class="code" id="roomcode">-----</div>
+ <p class="sub" id="waitmsg">في انتظار صديقك...</p>
+ <button class="btn" id="share">↗ مشاركة الرابط</button>
+ <button class="btn ghost" id="wback">إلغاء</button>
+</div></div>
+
+<div id="pausem" class="screen hide"><div class="card">
+ <h2>متوقف مؤقتا</h2><p class="sub">خذ نفسك 😎</p>
+ <button class="btn" id="resume">▶ متابعة</button>
+ <button class="btn ghost" id="pmenu">القائمة</button>
+</div></div>
+
+<div id="over" class="screen hide"><div class="card">
+ <div class="res" id="ores">انتهت اللعبة</div>
+ <div class="nb hide" id="newbest">★ رقم قياسي جديد ★</div>
+ <div class="vs" id="ovs"></div>
+ <div class="msg" id="omsg"></div>
+ <button class="btn" id="again">↻ إعادة</button>
+ <button class="btn ghost" id="omenu">القائمة</button>
+</div></div>
+<script src="10-game.js"></script></body></html>
